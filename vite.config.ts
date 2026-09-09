@@ -1,13 +1,12 @@
 import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 
-const repoBase = "/Spotify/";
-
-export default defineConfig({
+export default defineConfig(({ command }) => ({
     plugins: [tailwindcss()],
-    base: process.env.GITHUB_PAGES === "true" ? repoBase : "/",
+    // Relative base so CSS/JS work under https://<user>.github.io/Spotify/
+    base: command === "build" ? "./" : "/",
     server: {
         port: 5173,
         open: true,
     },
-});
+}));
